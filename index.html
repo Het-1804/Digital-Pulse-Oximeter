@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulse oximeter enclosure 3D</title>
-<meta name="claude:search" content="An interactive 3D model of a bench-top digital pulse oximeter, shown on a dark full-screen stage with a live heartbeat trace. Switch between enclosure designs (a tilted-screen console, a pebble with a glowing acrylic neck, and a box with a neck), orbit the model, open the screwed back panel to see through it, slide the boards out on their rails and hover the wiring list to light up each wire. Like a product launch page crossed with a CAD viewer.">
+<meta name="claude:search" content="An interactive 3D model of a bench-top digital pulse oximeter console, shown on a dark full-screen stage with a live heartbeat trace. The screen tilts back on a low clear neck over a flat-panel body. Orbit the model, open the screwed back panel to see through it, slide the boards out on their rails and hover the wiring list to light up each wire. Like a product launch page crossed with a CAD viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -57,7 +57,7 @@ button,input{font:inherit}
     <div class="vit hr"><b><span class="heart">♥</span> 62</b><span>bpm</span></div>
     <div class="vit sp"><b>97</b><span>SpO₂ %</span></div>
   </div>
-  <div class="hint" id="hint">Drag to orbit · pinch to zoom</div>
+  <div class="hint" id="hint">Drag to orbit · zoom where you point · double-click to centre</div>
 
 <style>
 .dock{position:absolute;left:50%;bottom:clamp(10px,2.5vh,24px);transform:translate(-50%,24px);opacity:0;transition:opacity .9s .5s ease,transform .9s .5s cubic-bezier(.2,.8,.2,1);z-index:4;width:min(1080px,calc(100% - 20px));background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:20px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -69,7 +69,7 @@ button,input{font:inherit}
 .seg button{position:relative;z-index:1;border:0;background:none;color:var(--mute);font-weight:600;font-size:15px;min-height:42px;padding:0 16px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:color .3s}
 .seg button[aria-pressed=true]{color:#0a0d16}
 .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:linear-gradient(135deg,#fff,#d7fff8);box-shadow:0 4px 18px rgba(62,230,207,.35);transition:transform .5s cubic-bezier(.3,1.4,.4,1),width .5s cubic-bezier(.3,1.4,.4,1)}
-.cap{flex:1 1 auto;min-width:220px;font-size:14px;color:var(--mute);padding-inline:6px;transition:opacity .35s}
+.cap{flex:1 1 auto;min-width:220px;padding-block:6px;font-size:14px;color:var(--mute);padding-inline:6px;transition:opacity .35s}
 .cap b{color:var(--ink);font-weight:600}
 .cap.fade{opacity:0}
 .ctl{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-weight:500;font-size:14px;min-height:42px;padding:0 14px;border-radius:12px;cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,transform .15s}
@@ -81,11 +81,11 @@ button,input{font:inherit}
 .vsep{flex:none;width:1px;height:26px;background:var(--line)}
 .sl{flex:none;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);min-height:42px;padding-inline:8px;white-space:nowrap}
 .sl input{width:140px;accent-color:var(--cyan)}
-@media (max-width:700px){.dock{border-radius:16px;padding:8px}.cap{display:none}.seg button{padding:0 12px;font-size:14px}.ctl{padding:0 12px}.sl input{width:110px}}
+@media (max-width:700px){.dock{border-radius:16px;padding:8px}.cap{font-size:13px;min-width:0}.seg button{padding:0 12px;font-size:14px}.ctl{padding:0 12px}.sl input{width:110px}}
 </style>
   <div class="dock" id="dock">
     <div class="row">
-      <div class="seg" id="seg"><span class="pill" id="pill"></span><button data-d="2" aria-pressed="true">Design 1</button><button data-d="1" aria-pressed="false">Design 2</button><button data-d="0" aria-pressed="false">Design 3</button></div>
+      <div class="seg" id="seg"><span class="pill" id="pill"></span><button data-k="0" aria-pressed="true">Design 1</button><button data-k="1" aria-pressed="false">Design 2</button></div>
       <div class="cap" id="cap"><b id="dname">Design 1: console</b> · <span id="dnote"></span></div>
     </div>
     <div class="row">
@@ -130,10 +130,10 @@ main{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%)}
     <div class="stat"><b data-n="3">0</b><span>stacked boards on slide-in rails</span></div>
     <div class="stat"><b data-n="19">0</b><span>wires, straight from your notes</span></div>
     <div class="stat"><b data-n="8">0</b><span>screws hold the full back panel</span></div>
-    <div class="stat"><b data-n="18" data-u="°">0</b><span>screen tilt in Design 1</span></div>
+    <div class="stat"><b data-n="18" data-u="°">0</b><span>screen tilt, readable from above</span></div>
   </div>
   <div class="cards">
-    <div class="card rv"><h3>Front panel</h3><ul><li>1.3″ OLED top-left for patient info</li><li>5″ DWIN in portrait on the right</li><li>Each screen has its own ◀ ▶ pair right under it</li><li>Usage guide panel bottom-left</li></ul></div>
+    <div class="card rv"><h3>Front panel</h3><ul><li>1.3″ OLED top-left for patient info</li><li>5″ DWIN in portrait on the right</li><li>Each screen has its own ◀ ▶ pair right under it</li><li>Usage guide panel bottom-left</li><li>SpO₂ finger probe and mains cord shown plugged in</li></ul></div>
     <div class="card rv"><h3>Inside, bottom to top</h3><ul><li>Supply: 5 V SMPS, buck and boost</li><li>Middle: main board, shown as a plain block (confidential)</li><li>Top: ESP32-WROOM-32</li><li>DWIN adapter rides upside down inside the neck</li></ul></div>
     <div class="card rv"><h3>Serviceable</h3><ul><li>Boards sit in rail, 2 mm gap, rail slots with a front stop</li><li>Whole back is one panel on 8 screws into bosses</li><li>Bezel 184 × 200 mm, neck 150 × 100 × 70 mm</li><li>Body 166 wide, 178 to 150 mm tall, 134 mm deep</li></ul></div>
   </div>
@@ -165,7 +165,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px 46px
 <script>
 {
 const S=0.01; // 1 mm = 0.01 units
-let cur=0,LANE=130; // current design, wire lane height (mm)
+let cur=0,LANE=130,withTemp=false; // current design, wire lane height (mm)
 const T=4,FW=184,FH=200,BZD=14;           // front bezel (screen layer): width, height, depth
 const NW=150,NH=100,NY=50,NL=70;           // neck: width, height, bottom height, length
 const W=166,H=178,HB=150,DB=134;           // box: inner width fits a 6x4 in board; front/back height; depth
@@ -280,12 +280,12 @@ pair(dx,dy-63-15,34);         // DWIN pair
 
 // usage guide panel bottom-left
 const gx=ox, gTop=oy-50, gBot=12, gh=gTop-gBot, gy=gBot+gh/2;
-box(62,gh,1.2,panel,gx,gy,0.6,front);
+const guideBox=box(62,gh,1.2,panel,gx,gy,0.6,front);
 const guide=tex(300,Math.round(300*gh/62),(g,w,h)=>{g.fillStyle='#f6f5f0';g.fillRect(0,0,w,h);g.fillStyle='#1240e0';g.fillRect(0,0,w,46);g.fillStyle='#fff';g.font='700 22px Inter,sans-serif';g.fillText('How to use',16,31);
   g.fillStyle='#1b1d22';g.font='17px Inter,sans-serif';
   ['1  Switch on at the back','2  Put finger fully in probe','3  Keep hand still ~10 s','4  Read SpO₂ and pulse','','Top keys ◀ ▶  OLED pages','Lower keys ◀ ▶  DWIN pages'].forEach((t,k)=>g.fillText(t,16,82+k*30));
   g.fillStyle='#777';g.font='14px Inter,sans-serif';g.fillText('Demo guide text',16,h-14)});
-{const s=new THREE.Mesh(new THREE.PlaneGeometry(60*S,(gh-2)*S),guide);s.position.set(gx*S,gy*S,1.3*S);front.add(s);}
+const guideMesh=new THREE.Mesh(new THREE.PlaneGeometry(60*S,(gh-2)*S),guide);guideMesh.position.set(gx*S,gy*S,1.3*S);front.add(guideMesh);
 
 // brand strip above DWIN bottom pair? keep a small power LED
 
@@ -300,7 +300,7 @@ const topLabel=(g,w,d,y,x,z,title,sub,bg)=>{const m=tex(512,Math.round(512*d/w),
 // pins: small gold cubes + text label, with an "out" direction for wire routing
 const pins={};const labels=[];
 function label(text,col){const c=document.createElement('canvas');const g=c.getContext('2d');g.font='600 44px Inter,sans-serif';const w=Math.ceil(g.measureText(text).width)+28;c.width=w;c.height=64;g.fillStyle='rgba(255,255,255,.92)';g.fillRect(0,0,w,64);g.fillStyle=col||'#0b0f1a';g.font='600 44px Inter,sans-serif';g.textBaseline='middle';g.fillText(text,14,34);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:true}));const h=3.6;sp.scale.set(h*w/64*S,h*S,1);labels.push(sp);return sp}
-function pin(parent,id,txt,x,y,z,out,lab){const m=box(1.8,1.8,1.8,mat(0xd4af37),x,y,z,parent);m.userData={out:new THREE.Vector3(...out),front:parent===front};pins[id]=m;const sp=label(txt);sp.position.set((x+(lab?lab[0]:0))*S,(y+(lab?lab[1]:4))*S,(z+(lab?lab[2]:0)+out[2]*2)*S);parent.add(sp);return m}
+function pin(parent,id,txt,x,y,z,out,lab){const m=box(1.8,1.8,1.8,mat(0xd4af37),x,y,z,parent);m.userData={out:new THREE.Vector3(...out),front:parent===front||parent.parent===front};pins[id]=m;const sp=label(txt);sp.position.set((x+(lab?lab[0]:0))*S,(y+(lab?lab[1]:4))*S,(z+(lab?lab[2]:0)+out[2]*2)*S);parent.add(sp);return m}
 function row(parent,prefix,names,x0,pitch,y,z,out,stagger){names.forEach((n,k)=>{if(!n)return;const s=stagger?(k%2?-4.5:4.5):4;pin(parent,prefix+'.'+n,n,x0+k*pitch,y,z,out,[0,s,0])})}
 
 // bottom: supply layer
@@ -375,16 +375,20 @@ const NETS=[
  ['B2.SIG','ESP.G26','btn','OLED key ▶ → ESP32 G26'],
  ['B1.GND','B2.GND','gnd','Key commons tied together'],
  ['B2.GND','ESP.GND','gnd','Key common GND → ESP32 GND'],
+ ['TMP.VIN','BUCK.OUT+','v33','Temp wand VIN → Buck OUT+ (3.3 V)',0,1],
+ ['TMP.GND','BUCK.OUT-','gnd','Temp wand GND → Buck OUT−',0,1],
+ ['TMP.SCL','ESP.G22','scl','Temp wand SCL → ESP32 G22 (shared with OLED)',0,1],
+ ['TMP.SDA','ESP.G21','sda','Temp wand SDA → ESP32 G21 (shared with OLED)',0,1]
 ];
 const wires=new THREE.Group();scene.add(wires);
-const wp=id=>{const m=pins[id];const p=new THREE.Vector3(),q=new THREE.Quaternion();m.getWorldPosition(p);m.getWorldQuaternion(q);const od=m.userData.out.clone().applyQuaternion(q);return{p,o:p.clone().addScaledVector(od,3*S),front:m.userData.front||(cur===2&&id.startsWith('AD.')),z:od.z}};
+const wp=id=>{const m=pins[id];const p=new THREE.Vector3(),q=new THREE.Quaternion();m.getWorldPosition(p);m.getWorldQuaternion(q);const od=m.userData.out.clone().applyQuaternion(q);return{p,o:p.clone().addScaledVector(od,3*S),front:m.userData.front||(cur>=1&&id.startsWith('AD.')),z:od.z}};
 function seg(a,b,col,dashed){const v=b.clone().sub(a),L=v.length();if(L<1e-6)return;const n=dashed?Math.max(1,Math.floor(L/(4*S))):1;
   for(let k=0;k<n;k+=dashed?2:1){const s=a.clone().addScaledVector(v,k/n),e=a.clone().addScaledVector(v,Math.min(1,(k+1)/n));const c=new THREE.Mesh(new THREE.CylinderGeometry(.75*S,.75*S,s.distanceTo(e),6),col);c.position.copy(s).add(e).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),e.clone().sub(s).normalize());wires.add(c)}
   if(!dashed){const j=new THREE.Mesh(new THREE.SphereGeometry(.75*S,8,6),col);j.position.copy(b);wires.add(j)}}
 const netMats=[];
 function buildWires(){netMats.length=0;
   while(wires.children.length){const c=wires.children.pop();c.geometry.dispose()}
-  NETS.forEach(([a,b,col,,dash],i)=>{
+  NETS.forEach(([a,b,col,,dash,tmp],i)=>{if(tmp&&!withTemp)return;
     const A=wp(a),B=wp(b);let base=0;[A,B].forEach(P=>{if(P.z<0)base=Math.min(base,P.o.z-3*S)});
     const zt=base-(i%9)*1.3*S,lane=v=>new THREE.Vector3(v.x,(LANE+(i%6)*1.5)*S,v.z);
     const pts=[A.p,A.o];
@@ -418,21 +422,27 @@ const cbtn=document.getElementById('cover');
 const d2=new THREE.Group();scene.add(d2);d2.visible=false;
 function rr(P,w,h,r,cx,cy){const s=new P(),x=cx-w/2,y=cy-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
 const warm=new THREE.MeshStandardMaterial({color:0xf3f0ea,roughness:.42,metalness:0});
-// soft rounded bezel (replaces the flat front plate)
+// soft rounded bezel (replaces the flat front plate); lives on the head so it can tilt
+const TILT2=19*Math.PI/180,PZ2=15; // pebble screen leans back 19°, pivot 15 mm forward
+const bez2=new THREE.Group();front.add(bez2);bez2.visible=false;
 {const g=new THREE.ExtrudeGeometry(rr(THREE.Shape,FW,FH,28,0,FH/2),{depth:BZD-6,bevelEnabled:true,bevelThickness:3,bevelSize:3,bevelSegments:5,curveSegments:16});g.scale(S,S,S);
- const m=new THREE.Mesh(g,warm);m.position.z=-(BZD-3)*S;d2.add(m);}
-// clear acrylic neck, capsule cross-section
-const NECK_D=NL-2;
-{const sh=rr(THREE.Shape,NW,NH,46,0,NY+NH/2);sh.holes.push(rr(THREE.Path,NW-6,NH-6,43,0,NY+NH/2));
- const g=new THREE.ExtrudeGeometry(sh,{depth:NECK_D,bevelEnabled:false,curveSegments:20});g.scale(S,S,S);
+ const m=new THREE.Mesh(g,warm);m.position.z=-(BZD-3)*S;bez2.add(m);}
+// clear acrylic neck: LOW, under a raised and tilted screen (same idea as the console)
+const H2Y=34,N2={w:120,h:46,y:H2Y},NECK_D=56; // head lifted 34 mm; neck 120 x 46 mm
+{const cy=N2.y+N2.h/2,z0=-(BZD+NECK_D);const sh=rr(THREE.Shape,N2.w,N2.h,18,0,cy);sh.holes.push(rr(THREE.Path,N2.w-6,N2.h-6,15,0,cy));
+ const g=new THREE.ExtrudeGeometry(sh,{depth:NECK_D,bevelEnabled:false,curveSegments:16});g.scale(S,S,S);
  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xd6ecff,roughness:.05,metalness:.1,transparent:true,opacity:.22,depthWrite:false}));
- m.position.z=-(BZD+NECK_D)*S;m.renderOrder=2;d2.add(m);}
-// heartbeat LEDs: two strips running through the neck + a ring where it enters the pebble
+ { // cut the neck's front at the slant of the tilted head so it meets the bezel back cleanly
+   const pa=g.attributes.position,c=Math.cos(TILT2),sn=Math.sin(TILT2);
+   for(let i=0;i<pa.count;i++)if(pa.getZ(i)>.5*S){const yl=pa.getY(i)/S-H2Y,zf=PZ2-yl*sn-(BZD-2)*c;pa.setZ(i,(zf-z0)*S)}
+   pa.needsUpdate=true;g.computeVertexNormals();}
+ m.position.z=z0*S;m.renderOrder=2;d2.add(m);}
+// heartbeat LEDs along the neck floor + a ring where it enters the pebble
 const ledMat=new THREE.MeshStandardMaterial({color:0x5a0b10,emissive:0xff2438,emissiveIntensity:.2,roughness:.4});
 const ledGeo=new THREE.SphereGeometry(1.8*S,10,8);
-for(const sx of[-1,1])for(let k=0;k<7;k++){const l=new THREE.Mesh(ledGeo,ledMat);l.position.set(sx*(NW/2-7)*S,(NY+NH/2)*S,-(BZD+3+k*6)*S);d2.add(l)}
-{const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.035,8,64),ledMat);ring.scale.set((NW/2-2)*S,(NH/2-2)*S,1*S*100);ring.position.set(0,(NY+NH/2)*S,(BZ-8+92*Math.pow(1-Math.pow(70/106,4)-Math.pow(22/90,4),.25))*S);d2.add(ring);}
-const glow=new THREE.PointLight(0xff2438,0,1.6,2);glow.position.set(0,(NY+NH/2)*S,-(BZD+20)*S);d2.add(glow);
+for(const sx of[-1,1])for(let k=0;k<6;k++){const l=new THREE.Mesh(ledGeo,ledMat);l.position.set(sx*(N2.w/2-9)*S,(N2.y+6)*S,-(BZD+2+k*5)*S);d2.add(l)}
+{const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.06,8,64),ledMat);ring.scale.set((N2.w/2+1)*S,(N2.h/2+1)*S,.5);ring.position.set(0,(N2.y+N2.h/2)*S,-36*S);d2.add(ring);}
+const glow=new THREE.PointLight(0xff2438,0,1.6,2);glow.position.set(0,(N2.y+N2.h/2)*S,-(BZD+20)*S);d2.add(glow);
 // pebble body: superellipsoid around the 3-layer stack, flat underneath
 const PC={x:0,y:78,z:BZ-8},PA={a:106,b:90,c:92},PP=4;
 const pebMat=new THREE.MeshStandardMaterial({color:0xf3f0ea,roughness:.42,transparent:true,opacity:1});
@@ -473,36 +483,89 @@ box(W-20,8,DB-20,graphite,0,4,Z0-DB/2,d3);
 // heartbeat line across the front, top vents, probe socket, power inlet
 box(W-36,2.2,1.6,ledMat,0,HF3-12,Z0+0.9,d3);
 for(let k=0;k<7;k++)box(W-60,0.8,3,graphite,0,H3+0.2,Z0-CH3-14-k*9,d3);
-{const s=new THREE.Mesh(new THREE.CylinderGeometry(7*S,7*S,8*S,24),graphite);s.rotation.z=Math.PI/2;s.position.set((W/2+3)*S,40*S,(Z0-40)*S);d3.add(s);
- const r=new THREE.Mesh(new THREE.TorusGeometry(7.5*S,1.4*S,10,24),metal);r.rotation.y=Math.PI/2;r.position.set((W/2+7)*S,40*S,(Z0-40)*S);d3.add(r);}
 // the whole back of the body is one removable graphite panel
 const back3=backPanel(d3,W,H3-6,78,Z0-DB,graphite,[[-73,20],[73,20],[-73,78],[73,78],[-73,136],[73,136],[0,20],[0,136]],0,false);
 box(14,22,3,dark,W/2-24,28,Z0-DB-1.2,back3);
 
+// ---- cables and accessories (shown with the console)
+function cable(pts,r,color,parent){const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0]*S,p[1]*S,p[2]*S)),false,'centripetal');
+  const m=new THREE.Mesh(new THREE.TubeGeometry(c,160,r*S,10,false),typeof color==='number'?mat(color):color);parent.add(m);return m}
+const SY=40,SZ=Z0-40; // side sockets: height and depth
+// mains cord: from the inlet on the back panel, down to the desk, out to a 3-pin plug
+{const ix=W/2-24,iz=Z0-DB-2.5;
+ cable([[ix,28,iz],[ix,27,iz-18],[ix+3,12,iz-40],[ix+12,3,iz-70],[ix+60,3,iz-120],[ix+150,3,iz-150],[ix+230,3,iz-140]],2.8,0x15171b,back3);
+ const pl=new THREE.Group();pl.position.set((ix+246)*S,8*S,(iz-138)*S);pl.rotation.y=-0.15;back3.add(pl);
+ box(30,16,26,mat(0x15171b),0,0,0,pl);box(22,12,6,mat(0x23262c),0,0,-3,pl);
+ [[-6,3],[6,3],[0,-4]].forEach(([x,y],k)=>{const p=new THREE.Mesh(new THREE.CylinderGeometry((k===2?2.2:1.6)*S,(k===2?2.2:1.6)*S,14*S,10),metal);p.rotation.z=Math.PI/2;p.position.set(22*S,y*S,x*S);pl.add(p)});
+ const sp=label('Mains cord (to SMPS)');sp.position.set((ix+200)*S,22*S,(iz-140)*S);back3.add(sp);}
+// SpO2 probe (soft grey silicone finger sensor, light-blue cable, grey 7-pin rectangular plug) in the right-side socket
+{const grey=mat(0xa9adb4),plugM=mat(0x8f949c),blue=0x8cc4ea,cx=150,cz=30;
+ box(2,20,30,mat(0x2b2f36),W/2+1,SY,SZ,d3);box(1,14,24,mat(0x050608),W/2+1.6,SY,SZ,d3);          // socket rim + recess
+ const pg=new THREE.Group();pg.position.set((W/2+2)*S,SY*S,SZ*S);d3.add(pg);                     // plug, pointing into the socket
+ {const g=new THREE.ExtrudeGeometry(rr(THREE.Shape,26,15,4,0,0),{depth:34,bevelEnabled:true,bevelThickness:1.5,bevelSize:1.5,bevelSegments:3});g.scale(S,S,S);
+  const m=new THREE.Mesh(g,plugM);m.rotation.y=Math.PI/2;m.position.x=1.5*S;pg.add(m);
+  for(let k=0;k<5;k++)box(3,19,1.2,plugM,10+k*5,0,0,pg).scale.set(1,1,26);                    // grip ridges
+  const sr=new THREE.Mesh(new THREE.CylinderGeometry(3*S,5.5*S,22*S,16),plugM);sr.rotation.z=Math.PI/2;sr.position.x=47*S;pg.add(sr);}
+ cable([[W/2+58,SY,SZ],[W/2+78,SY-5,SZ+4],[W/2+94,20,SZ+22],[cx+4,3,SZ+58],[cx+2,3,cz-46],[cx,9,cz-24]],2,blue,d3);
+ const g=new THREE.Group();g.position.set(cx*S,0,cz*S);d3.add(g);                                // soft finger sensor on the desk
+ {const sh=rr(THREE.Shape,28,22,9,0,12);const geo=new THREE.ExtrudeGeometry(sh,{depth:40,bevelEnabled:true,bevelThickness:3,bevelSize:2.5,bevelSegments:5,curveSegments:14});geo.scale(S,S,S);
+  const m=new THREE.Mesh(geo,grey);m.position.z=-20*S;g.add(m);
+  const hole=new THREE.Mesh(new THREE.ShapeGeometry(rr(THREE.Shape,17,9,4,0,11)),new THREE.MeshBasicMaterial({color:0x1a1c20}));hole.scale.set(S,S,S);hole.position.z=23.2*S;g.add(hole);
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(6*S,3*S),new THREE.MeshBasicMaterial({color:0xff3344}));glow.position.set(0,8*S,23.3*S);g.add(glow);
+  const tab=box(5,12,18,grey,0,30,-8,g);tab.rotation.x=-0.35;                                     // finger tab on top
+  const tail=new THREE.Mesh(new THREE.CylinderGeometry(3*S,5*S,10*S,14),grey);tail.rotation.x=Math.PI/2;tail.position.set(0,10*S,-27*S);g.add(tail);}
+ const sp=label('SpO₂ probe');sp.position.set(cx*S,42*S,cz*S);d3.add(sp);}
+// Design 2: handheld temperature wand (GY-906 at the tip) on a coiled cable from a left-side socket
+const tempW=new THREE.Group();scene.add(tempW);tempW.visible=false;
+{const s=new THREE.Mesh(new THREE.CylinderGeometry(6*S,6*S,8*S,24),mat(0x2b2f36));s.rotation.z=Math.PI/2;s.position.set(-(W/2+3)*S,SY*S,SZ*S);tempW.add(s);
+ const r=new THREE.Mesh(new THREE.TorusGeometry(6.5*S,1.2*S,10,24),new THREE.MeshBasicMaterial({color:0x3ee6cf}));r.rotation.y=Math.PI/2;r.position.set(-(W/2+7)*S,SY*S,SZ*S);tempW.add(r);
+ const wx=-150,wz0=-20;const pts=[[-W/2-6,SY,SZ],[-W/2-24,SY-2,SZ],[-W/2-44,22,SZ+10],[-128,5,SZ+30]];
+ const a=[-128,5,SZ+30],b=[wx,5,wz0-14];for(let i=1;i<=150;i++){const t=i/150,ph=t*Math.PI*2*14,rr=t<.06||t>.94?0:4.5;pts.push([a[0]+(b[0]-a[0])*t+rr*Math.cos(ph),a[1]+(b[1]-a[1])*t+rr*Math.sin(ph)+4.5,a[2]+(b[2]-a[2])*t])}
+ pts.push([wx,7,wz0-4]);cable(pts,1.6,0x2b2f36,tempW);
+ const w=new THREE.Group();w.position.set(wx*S,9*S,wz0*S);tempW.add(w);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(8*S,9*S,84*S,28),mat(0xf3f2ee));body.rotation.x=Math.PI/2;body.position.z=42*S;w.add(body);
+ const grip=new THREE.Mesh(new THREE.CylinderGeometry(9.3*S,9.3*S,26*S,28),mat(0x2b2f36));grip.rotation.x=Math.PI/2;grip.position.z=22*S;w.add(grip);
+ const tip=new THREE.Mesh(new THREE.CylinderGeometry(9*S,8*S,8*S,28),mat(0x2b2f36));tip.rotation.x=Math.PI/2;tip.position.z=88*S;w.add(tip);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(6.5*S,1*S,8,28),new THREE.MeshBasicMaterial({color:0x3ee6cf}));ring.position.z=92.2*S;w.add(ring);
+ const can=new THREE.Mesh(new THREE.CylinderGeometry(4.6*S,4.6*S,3*S,20),metal);can.rotation.x=Math.PI/2;can.position.z=92*S;w.add(can);
+ const btn=new THREE.Mesh(new THREE.CylinderGeometry(3*S,3*S,2*S,16),mat(0x3ee6cf));btn.position.set(0,9.3*S,52*S);w.add(btn);
+ const sp=label('Temperature wand (GY-906 at the tip)');sp.position.set(wx*S,32*S,(wz0+50)*S);tempW.add(sp);
+ // its 4 pins on the inside of the left wall, next to the socket
+ ['VIN','GND','SCL','SDA'].forEach((n,k)=>pin(tempW,'TMP.'+n,n,-(W/2-T-3),SY+(k%2?-3:3),SZ+8-k*5,[1,0,0],[0,k%2?-4:4,0]));}
+// keep the accessory labels in step with the Pin labels button
 // ---- design switching
 const designs=[{g:d1,name:'Design 3: box with neck',note:'Bezel, neck and a sloped box. DWIN adapter upside down inside the neck.'},
-               {g:d2,name:'Design 2: pebble',note:'Rounded pebble body, clear acrylic neck. Neck LEDs pulse with the heartbeat.'},
-               {g:d3,name:'Design 1: console',note:'Screen tilted 18° back to read from above. Low clear neck, flat-panel body, heartbeat line across the front.'}];
+               {g:d2,name:'Design 2: pebble',note:'Screen raised and tilted 19° back on a low clear neck. Rounded pebble body, neck LEDs pulse with the heartbeat.'},
+               {g:d3,name:'Console',note:'Screen tilted 18° back to read from above. Low clear neck, flat-panel body, heartbeat line across the front.'}];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const shellMats=[shell,pebMat,warm,body3Mat,graphite,bossM,panel];let shellTarget=1;
 function setShell(on){panels.forEach(p=>p.userData.t=on?0:1);shellTarget=on?1:.15;
   cbtn.setAttribute('aria-pressed',on);cbtn.textContent=(cur===1?'Shell ':'Back panel ')+(on?'on':'off');}
-const tg={rx:0,py:0,ay:0};let wiresPending=false,wiresOn=true;
-function setDesign(n,snap){cur=n;designs.forEach((d,k)=>d.g.visible=k===n);frontPlate.visible=n===0;bez3.visible=n===2;slots.visible=n!==1;ribbon.visible=n!==2;
-  tg.rx=n===2?-TILT:0;tg.py=n===2?HEAD_Y*S:0;tg.ay=n===2?(N3.y+N3.h-4-1-(NY+NH-T-1))*S:0;LANE=n===2?46:NY+80;
+const tg={rx:0,py:0,pz:0,ay:0};let wiresPending=false,wiresOn=true;
+function setDesign(n,snap){cur=n;designs.forEach((d,k)=>d.g.visible=k===n);frontPlate.visible=n===0;bez2.visible=n===1;bez3.visible=n===2;slots.visible=n!==1;ribbon.visible=n===0;
+  tg.rx=n===2?-TILT:n===1?-TILT2:0;tg.py=n===2?HEAD_Y*S:n===1?H2Y*S:0;tg.pz=n===1?PZ2*S:0;tg.ay=n===2?(N3.y+N3.h-4-1-(NY+NH-T-1))*S:n===1?(N2.y+N2.h-4-1-(NY+NH-T-1))*S:0;LANE=n>=1?46:NY+80;
   wires.visible=false;wiresPending=true;
-  if(snap||reduce){front.rotation.x=tg.rx;front.position.y=tg.py;adG.position.y=tg.ay}
+  if(snap||reduce){front.rotation.x=tg.rx;front.position.y=tg.py;front.position.z=tg.pz;adG.position.y=tg.ay}
   document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===n));movePill();
   document.getElementById('dname').textContent=designs[n].name;document.getElementById('dnote').textContent=designs[n].note;
   document.getElementById('side').hidden=n!==0;setShell(true);}
 const pill=document.getElementById('pill');
-function movePill(){const b=document.querySelector('[data-d][aria-pressed=true]');if(!b)return;pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+(b.offsetLeft-4)+'px)'}
+function movePill(){const b=document.querySelector('[data-k][aria-pressed=true]');if(!b)return;pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+(b.offsetLeft-4)+'px)'}
 let spin=0;const wipe=document.getElementById('wipe'),capEl=document.getElementById('cap');
 function switchDesign(n){if(n===cur)return;
   if(reduce){setDesign(n);return}
   wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');capEl.classList.add('fade');
   spin=.9;ctl.autoRotate=false;setTimeout(()=>{setDesign(n);capEl.classList.remove('fade')},380);}
-document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>switchDesign(+b.dataset.d)));
+function showTemp(on){withTemp=on;tempW.visible=on;
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='1')===on));movePill();
+  document.getElementById('dname').textContent=on?'Design 2: console + temperature':'Design 1: console';
+  document.getElementById('dnote').textContent=on?'Adds a handheld temperature wand (GY-906 at the tip) on a coiled cable. Hold it 3 cm from the forehead; the reading shows on screen.':designs[2].note;
+  netsEl.querySelectorAll('.net').forEach((r,i)=>r.hidden=!!NETS[i][5]&&!on);
+  scene.updateMatrixWorld(true);buildWires();applyHL();}
+function pickVariant(on){if(on===withTemp)return;if(reduce){showTemp(on);return}
+  wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');capEl.classList.add('fade');spin=.6;ctl.autoRotate=false;
+  setTimeout(()=>{showTemp(on);capEl.classList.remove('fade')},380);}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>pickVariant(b.dataset.k==='1')));
 const swb=document.getElementById('side');
 swb.addEventListener('click',()=>{const on=!sideHide[0].visible;sideHide.forEach(m=>m.visible=on);swb.setAttribute('aria-pressed',on);swb.textContent=on?'Side wall on':'Side wall off'});
 cbtn.addEventListener('click',()=>setShell(cbtn.getAttribute('aria-pressed')!=='true'));
@@ -519,7 +582,7 @@ let hl=-1,pinned=-1;
 function applyHL(){netMats.forEach((m,k)=>{const on=hl<0||k===hl;m.transparent=!on;m.opacity=on?1:.07;m.depthWrite=on;m.emissive.setHex(hl>=0&&k===hl?m.color.getHex():0);m.emissiveIntensity=.8;m.needsUpdate=true});
   document.querySelectorAll('.net').forEach((r,k)=>r.classList.toggle('on',k===hl));}
 const netsEl=document.getElementById('nets');
-netsEl.innerHTML=NETS.map((n,i)=>{const c='#'+C[n[2]].toString(16).padStart(6,'0');return '<button class="net" data-i="'+i+'"><span class="sw" style="background:'+c+';color:'+c+'"></span><span></span><small>'+(n[4]?'Assumed':'From your notes')+'</small></button>'}).join('');
+netsEl.innerHTML=NETS.map((n,i)=>{const c='#'+C[n[2]].toString(16).padStart(6,'0');return '<button class="net" data-i="'+i+'"><span class="sw" style="background:'+c+';color:'+c+'"></span><span></span><small>'+(n[4]?'Assumed':n[5]?'Suggested, Design 2':'From your notes')+'</small></button>'}).join('');
 netsEl.querySelectorAll('.net').forEach((b,i)=>{b.children[1].textContent=NETS[i][3];
   b.addEventListener('pointerenter',()=>{hl=i;applyHL()});b.addEventListener('pointerleave',()=>{hl=pinned;applyHL()});
   b.addEventListener('focus',()=>{hl=i;applyHL()});b.addEventListener('blur',()=>{hl=pinned;applyHL()});
@@ -527,18 +590,39 @@ netsEl.querySelectorAll('.net').forEach((b,i)=>{b.children[1].textContent=NETS[i
 
 // ---- camera: intro fly-in, eased view moves, idle auto-rotate
 let goalK=.045;
-document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{goalK=.09;ctl.autoRotate=false;idle()}));
+let baseTy=1.1;
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{goalK=.09;ctl.target.set(0,baseTy,-DT/2*S);ctl.autoRotate=false;idle()}));
 let idleT;function idle(){clearTimeout(idleT);if(!reduce)idleT=setTimeout(()=>{if(!goal)ctl.autoRotate=true},8000)}
 ctl.autoRotateSpeed=.45;
+// ---- zoom toward whatever is under the cursor / between the fingers (instead of only the centre)
+ctl.enableZoom=false;
+{const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),tmp=new THREE.Vector3();
+ const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};
+ function pointAt(cx,cy){const r=canvas.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);rc.setFromCamera(ndc,cam);
+   const hit=rc.intersectObjects(scene.children,true).find(h=>h.object.isMesh&&shown(h.object)&&!(h.object.material&&h.object.material.transparent&&h.object.material.opacity<.3));
+   if(hit)return hit.point.clone();
+   const n=cam.getWorldDirection(tmp).clone(),pl=new THREE.Plane().setFromNormalAndCoplanarPoint(n,ctl.target),out=new THREE.Vector3();
+   return rc.ray.intersectPlane(pl,out)?out:ctl.target.clone()}
+ function zoomTo(P,s){const d=cam.position.distanceTo(ctl.target)*s;if(d<.2||d>16)return;
+   cam.position.sub(P).multiplyScalar(s).add(P);ctl.target.sub(P).multiplyScalar(s).add(P);
+   goal=null;spin=0;ctl.autoRotate=false;idle();document.getElementById('hint').classList.add('gone')}
+ canvas.addEventListener('wheel',e=>{e.preventDefault();const s=Math.pow(1.003,Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?33:1))));zoomTo(pointAt(e.clientX,e.clientY),s)},{passive:false});
+ let pd=0,pc=null;const tl=e=>[...e.touches];
+ canvas.addEventListener('touchstart',e=>{if(e.touches.length===2){const[a,b]=tl(e);pd=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);pc=pointAt((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)}},{passive:true});
+ canvas.addEventListener('touchmove',e=>{if(e.touches.length===2&&pd>0){const[a,b]=tl(e),d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(d>0){zoomTo(pc,Math.pow(pd/d,1.6));pd=d}}},{passive:true});
+ canvas.addEventListener('touchend',()=>{pd=0});
+ // double-click / double-tap: centre the view on that spot
+ canvas.addEventListener('dblclick',e=>{const P=pointAt(e.clientX,e.clientY);const dlt=P.clone().sub(ctl.target);ctl.target.add(dlt);cam.position.add(dlt);goal=null;ctl.autoRotate=false;idle()});}
+
 ctl.addEventListener('start',()=>{ctl.autoRotate=false;goal=null;clearTimeout(idleT);document.getElementById('hint').classList.add('gone')});
 ctl.addEventListener('end',idle);
 setTimeout(()=>document.getElementById('hint').classList.add('gone'),9000);
 
-setDesign(2,true);
+setDesign(2,true);showTemp(false);
 cam.position.set(views.iso[0]*2.3,views.iso[1]*2.6,views.iso[2]*-1.6);goal=new THREE.Vector3(...views.iso);if(reduce){cam.position.copy(goal);goal=null}
 const dock=document.getElementById('dock');
 function size(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.zoom=Math.min(.75,cam.aspect*.85);cam.updateProjectionMatrix();
-  wrap.style.setProperty('--dockh',dock.offsetHeight+'px');ctl.target.y=(0.95+dock.offsetHeight/h*1.1);movePill()}
+  wrap.style.setProperty('--dockh',dock.offsetHeight+'px');baseTy=0.95+dock.offsetHeight/h*1.1;ctl.target.y=baseTy;ctl.target.x=0;ctl.target.z=-DT/2*S;movePill()}
 const ro=new ResizeObserver(size);ro.observe(wrap);size();
 document.getElementById('load').remove();
 requestAnimationFrame(()=>wrap.classList.add('ready'));
@@ -547,8 +631,8 @@ const tmpV=new THREE.Vector3();let lastT=false;
   if(goal){if(reduce){cam.position.copy(goal);goal=null}else{cam.position.lerp(goal,goalK);if(cam.position.distanceTo(goal)<.01){goal=null;idle()}}}
   if(spin>0.002){const a=spin*.09;spin-=a;tmpV.copy(cam.position).sub(ctl.target).applyAxisAngle(new THREE.Vector3(0,1,0),a);cam.position.copy(ctl.target).add(tmpV);if(spin<=0.002)idle()}
   // head tilt / adapter tween, then rebuild wires once settled
-  const k=reduce?1:.08;front.rotation.x+=(tg.rx-front.rotation.x)*k;front.position.y+=(tg.py-front.position.y)*k;adG.position.y+=(tg.ay-adG.position.y)*k;
-  if(wiresPending&&Math.abs(tg.rx-front.rotation.x)<.002&&Math.abs(tg.py-front.position.y)<.0005){front.rotation.x=tg.rx;front.position.y=tg.py;adG.position.y=tg.ay;scene.updateMatrixWorld(true);buildWires();applyHL();wires.visible=wiresOn;wiresPending=false}
+  const k=reduce?1:.08;front.rotation.x+=(tg.rx-front.rotation.x)*k;front.position.y+=(tg.py-front.position.y)*k;front.position.z+=(tg.pz-front.position.z)*k;adG.position.y+=(tg.ay-adG.position.y)*k;
+  if(wiresPending&&Math.abs(tg.rx-front.rotation.x)<.002&&Math.abs(tg.py-front.position.y)<.0005&&Math.abs(tg.pz-front.position.z)<.0005){front.rotation.x=tg.rx;front.position.y=tg.py;front.position.z=tg.pz;adG.position.y=tg.ay;scene.updateMatrixWorld(true);buildWires();applyHL();wires.visible=wiresOn;wiresPending=false}
   // shell fade
   shellMats.forEach(m=>{const o=reduce?shellTarget:m.opacity+(shellTarget-m.opacity)*.1;m.opacity=o;const tr=o<.995;if(tr!==m.transparent){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true}});
   panels.forEach(p=>{const u=p.userData;u.v=reduce?u.t:u.v+(u.t-u.v)*.12;p.position.z=-u.v*75*S;u.scr.forEach(sg=>sg.position.z=sg.userData.z0-u.v*22*S)});
